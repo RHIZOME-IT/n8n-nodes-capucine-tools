@@ -362,8 +362,14 @@ export class CapucineTools implements INodeType {
 				}
 			} catch (error) {
 				if (this.continueOnFail()) {
+					// NodeApiError swaps the API's message for a generic one per status: keep both, and the status.
+					const { message, description, httpCode } = error as NodeApiError;
 					returnData.push({
-						json: { error: (error as Error).message },
+						json: {
+							error: message,
+							...(description ? { description } : {}),
+							...(httpCode ? { httpCode } : {}),
+						},
 						pairedItem: { item: i },
 					});
 					continue;

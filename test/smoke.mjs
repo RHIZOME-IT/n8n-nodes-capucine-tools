@@ -319,6 +319,9 @@ ctx.continueOnFail = () => true;
 params = { operation: 'POST /fail' };
 const [[failOut]] = await node.execute.call(ctx);
 assert.equal(typeof failOut.json.error, 'string');
+// The API's own message and the status code reach the error output, so a workflow can explain the failure.
+assert.equal(failOut.json.description, 'Profile is invalid');
+assert.equal(failOut.json.httpCode, '422');
 ctx.continueOnFail = () => false;
 
 // Never Error: the error body is output like a success, JSON or text.
